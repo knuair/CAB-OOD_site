@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="CAB-OOD trains an HBox learner and a Point learner together on separately annotated image sets, so each supplies what the other's labels lack.">
+  <title>CAB-OOD: Cross-Annotation Bootstrapping for Weakly Supervised Oriented Object Detection</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CAB-OOD: Cross-Annotation Bootstrapping for Weakly Supervised Oriented Object Detection">
+  <meta property="og:description" content="HBox- and point-supervised learners complement each other across disjointly annotated image sets.">
+  <link rel="icon" href="./assets/logo/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script defer src="./assets/js/app.js"></script>
+  <link rel="stylesheet" href="./assets/css/story.css">
+  <script defer src="./assets/js/story.js"></script>
+</head>
+<body>
+
+<main>
+
+<section class="hero">
+  <div class="shell hero__inner">
+    <div class="story">
+      <figure aria-label="CAB-OOD. Orange boxes and green points guide a unified detector, which returns blue rotated boxes on unlabeled images.">
+        <svg class="story-art" viewBox="0 0 1000 280" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <g id="aircraft">
+            <path d="M-31 4V-9Q-31-12-28-12H-25Q-22-12-22-9V4ZM22 4V-9Q22-12 25-12H28Q31-12 31-9V4Z" fill="#23435d"/>
+            <path d="M0-62Q8-59 8-43V-15L54 12Q56 13 56 15V21L8 8L5 37L22 49V55L0 49L-22 55V49L-5 37L-8 8L-56 21V15Q-56 13-54 12L-8-15V-43Q-8-59 0-62Z" fill="#fff" stroke="#23435d" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M-9-13L-54 14V19L-9 7ZM9-13L54 14V19L9 7Z" fill="#cedde7"/>
+            <path d="M-5-41Q0-45 5-41" fill="none" stroke="#23435d" stroke-width="3.5"/>
+          </g>
+          <circle id="tarmac" r="94" fill="#eff4f8"/>
+        </defs>
+        <g id="aprons" opacity="0">
+          <g transform="translate(195 140)">
+            <use href="#tarmac"/>
+            <g transform="rotate(-33)">
+              <use href="#aircraft"/>
+              <rect class="target-h" x="-63" y="-68" width="126" height="130" fill="none" rx="2" stroke="#d56b19" stroke-width="4" stroke-dasharray="9 4" pathLength="100"/>
+            </g>
+            <rect class="labels" x="-58" y="-60" width="123" height="125" rx="1" fill="none" stroke="#ce600e" stroke-width="4"/>
+          </g>
+          <g transform="translate(500 140)">
+            <use href="#tarmac"/>
+            <g transform="rotate(27)">
+              <use href="#aircraft"/>
+              <rect class="target-u" x="-63" y="-68" width="126" height="130" fill="none" rx="2" stroke="#2868b5" stroke-width="4" stroke-dasharray="9 4" pathLength="100"/>
+            </g>
+
+          </g>
+          <g transform="translate(805 140)">
+            <use href="#tarmac"/>
+            <g transform="rotate(52)">
+              <use href="#aircraft"/>
+              <rect class="target-p" x="-63" y="-68" width="126" height="130" fill="none" rx="2" stroke="#088661" stroke-width="4" stroke-dasharray="9 4" pathLength="100"/>
+            </g>
+            <circle class="labels" r="10" fill="#098664" stroke="#fff" stroke-width="3"/>
+          </g>
+          <g stroke-width="3.5" fill="none" stroke-linecap="round">
+            <g class="exchange">
+              <path d="M262 76Q500-45 738 76" stroke="#cf6318" pathLength="100" stroke-dasharray="100"/>
+              <path d="M738 204Q500 325 262 204" stroke="#078464" pathLength="100" stroke-dasharray="100"/>
+              <g class="tips"><path d="M716 78L740 77L727 57Z" fill="#cf6318"/><path d="M284 202L260 203L273 223Z" fill="#078464"/></g>
+            </g>
+            <g class="training">
+              <path d="M302 139H382" stroke="#cf6318"/><path d="M698 110H618" stroke="#078464"/>
+              <path d="M378 130L396 139L378 148Z" fill="#cf6318"/><path d="M622 101L604 110L622 119Z" fill="#078464"/>
+            </g>
+            <g class="feedback">
+              <path d="M610 168Q654 204 699 166" stroke="#2868b5" pathLength="100" stroke-dasharray="100"/>
+              <path class="tip" d="M682 167L704 162L696 183Z" fill="#2868b5"/>
+            </g>
+          </g>
+        </g>
+        <g id="cab-mark">
+          <g class="cab-letters" font-family="Arial, sans-serif" font-size="122" font-weight="750" letter-spacing="-5">
+            <text fill="url(#cab-ink)" x="218" y="182" textLength="282" lengthAdjust="spacingAndGlyphs">CAB-</text>
+            <text fill="#142943" x="602" y="182" textLength="174" lengthAdjust="spacingAndGlyphs">OD</text>
+          </g>
+          <g class="cab-emblem" transform="translate(549 140)">
+            <rect x="-36" y="-36" width="72" height="72" rx="29" fill="#fff" stroke="#2868b5" stroke-width="15" transform="rotate(27)"/>
+            <use href="#aircraft" transform="rotate(27) scale(.38)"/>
+          </g>
+          <g class="cap" transform="translate(195 64) rotate(-23 42 32) scale(.64)"><defs><linearGradient id="hat-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2572a"/><stop offset="0.52" stop-color="#0f9c6b"/><stop offset="1" stop-color="#2468c4"/></linearGradient></defs><path d="M30 62C30 32 50 14 74 14s42 18 42 48z" fill="url(#hat-grad)"/><path d="M74 14c-9 12-13 28-13 48M74 14c9 12 14 28 14 48" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="2"/><path d="M34 60C22 58 9 61 3 70c-1 2 0 4 2 4 11-2 22-3 33-2z" fill="url(#hat-grad)"/><path d="M30 62h86v6a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" fill="#15171c"/><circle cx="74" cy="13" r="4.5" fill="#15171c"/></g>
+          <defs><linearGradient id="cab-ink"><stop stop-color="#d05f1e"/><stop offset=".62" stop-color="#078665"/><stop offset="1" stop-color="#236995"/></linearGradient></defs>
+        </g>
+        </svg>
+      </figure>
+      <button type="button" aria-label="Replay animation" class="story-toggle" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 2.1 8"/></svg>
+      </button>
+    </div>
+    <h1 class="title paper-title">Cross-Annotation Bootstrapping <span class="subtitle-line">for Weakly Supervised Oriented Object Detection</span></h1>
+    <p class="venue">arXiv 2026</p>
+    <div class="authors">
+      <span>Junyong Jang<sup>1</sup></span>
+      <span>Jeonggeun Kim<sup>1</sup></span>
+      <span>Hyun-Ho Kim<sup>2</sup></span>
+      <span>Sung-Ho Bae<sup>3,†</sup></span>
+      <span>Jaehyup Lee<sup>1,†</sup></span>
+    </div>
+    <div class="affils">
+      <span><sup>1</sup>Kyungpook National University</span>
+      <span><sup>2</sup>Chungnam National University</span>
+      <span><sup>3</sup>Kyung Hee University</span>
+      <span><sup>†</sup>Corresponding authors</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://arxiv.org/abs/2612.05327">arXiv</a>
+      <span class="btn" aria-disabled="true">Code <small>coming soon</small></span>
+      <a class="btn btn--ghost" href="#cite">BibTeX</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abstract" aria-labelledby="abstract-title">
+  <div class="shell">
+    <h2 class="paper-heading" id="abstract-title">Abstract</h2>
+    <div class="paper-abstract">
+      <p>Reducing annotation effort is central to weakly supervised oriented object detection. Horizontal boxes
+      (HBoxes) provide object extents, while points offer a lower-cost alternative lacking spatial extent. Under
+      partial weak supervision, however, point-only learning achieves lower detection accuracy than
+      HBox-supervised learning. </p>
+      <p>To bridge this gap without costly relabeling, we propose Cross-Annotation
+      Bootstrapping for Oriented Object Detection (CAB-OOD), where HBox- and point-supervised learners mutually
+      complement each other across disjointly annotated image sets. An HBox learner and a Point learner share a
+      backbone and are trained jointly on HBox-labeled, point-labeled, and unlabeled images. Each receives
+      complementary supervision: annotated HBox extents provide geometry targets for the Point learner, while
+      point-labeled images extend classification supervision for the HBox learner. A Unified RBox head learns from
+      both learners’ pseudo-RBox targets and feeds its predictions back to the Point learner on unlabeled images,
+      forming a bootstrapping loop. </p>
+      <p>On the DOTA-v1.0 validation set, replacing HBoxes with points on half of the
+      labeled images retains accuracy comparable to a recent partial weak-supervision method using only HBoxes at
+      10%, 20%, and 30% labeled-image coverage. With HBoxes on 30% of the images and points on a separate 30%,
+      CAB-OOD reaches 69.67 AP<sub>50</sub>, exceeding a recent full-HBox weakly supervised method at 69.26. Under the same
+      HBox annotation budget, CAB-OOD further gains 1.53–2.63 AP<sub>50</sub> without additional point annotations.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section question" id="question" aria-labelledby="question-title">
+  <div class="shell">
+    <h2 class="paper-heading" id="question-title">Can distinct weak annotation formats complement one another across separately annotated collections?</h2>
+    <div class="paper-lead">
+      <p>Horizontal boxes specify object extent without orientation, while points identify object locations and classes without outlining their boundaries. On DOTA-v1.0, point-only PWOOD trails HBox-only PWOOD by 6.25–10.71 AP<sub>50</sub> at 10%, 20%, and 30% labeled-image coverage: the lower annotation cost of points is accompanied by a substantial accuracy gap.</p>
+      <p>If so, point annotations could partially replace costly HBox labels or supplement existing collections without relabeling, all while maintaining comparable accuracy.</p>
+    </div>
+    <figure class="figure teaser">
+      <a class="zoom" data-zoom href="./assets/fig/accuracy.png"><img src="./assets/fig/accuracy.png" width="1522" height="1256" alt="AP50 versus annotated training images on the DOTA-v1.0 validation set"></a>
+      <figcaption>
+        <b>Figure 1(b).</b> AP<sub>50</sub> against annotated training images on the DOTA-v1.0 validation set. With HBoxes
+        on 30% of the images and points on a separate 30%, CAB-OOD reaches 69.67, above ABBSPO with HBoxes on every
+        image (69.26, dashed).
+      </figcaption>
+    </figure>
+    <details class="more exercise" data-annot>
+      <summary>Try labeling four aircraft</summary>
+      <div class="question__body">
+      <div class="annot">
+        <p class="annot__lead">Try it yourself: label the four aircraft three ways, from a rotated box down to a single point.</p>
+        <div class="annot__modes" role="group" aria-label="Annotation format">
+          <button type="button" class="pill-btn" data-mode="rbox" aria-pressed="true">RBox</button>
+          <button type="button" class="pill-btn" data-mode="hbox" aria-pressed="false">HBox</button>
+          <button type="button" class="pill-btn" data-mode="point" aria-pressed="false">Point</button>
+          <button type="button" class="pill-btn annot__reset" data-annot-reset>Start over</button>
+        </div>
+        <svg class="annot__stage" data-stage data-count="4" data-drawing="rbox" viewBox="28.4 109.8 90.2 66" role="img" aria-label="An aerial image patch with four parked aircraft, to label with corner clicks, dragged boxes or single clicks">
+          <image href="assets/img/pipeline/in-h0.jpg" x="28.4" y="109.8" width="90.2" height="66" preserveAspectRatio="none"/>
+          <g data-layer="rbox"></g>
+          <g data-layer="hbox" hidden></g>
+          <g data-layer="point" hidden></g>
+        </svg>
+        <p class="annot__status" aria-live="polite"><span data-annot-status>Click the four corners of each aircraft.</span><b data-annot-count>0 / 4</b></p>
+      </div>
+        <div class="question__times">
+          <dl class="annot__result">
+            <div data-result="rbox"><dt><b>RBox</b><span class="tuple">(<var>x</var>, <var>y</var>, <var>w</var>, <var>h</var>, <var>θ</var>)</span></dt><dd>–</dd></div>
+            <div data-result="hbox"><dt><b>HBox</b><span class="tuple">(<var>x</var>, <var>y</var>, <var>w</var>, <var>h</var>, <i>θ</i>)</span></dt><dd>–</dd></div>
+            <div data-result="point"><dt><b>Point</b><span class="tuple">(<var>x</var>, <var>y</var>, <i>w</i>, <i>h</i>, <i>θ</i>)</span></dt><dd>–</dd></div>
+          </dl>
+          <p class="annot__note">A dashed value is one the label does not give.</p>
+        </div>
+      </div>
+      <p class="annot__verdict" data-annot-verdict data-empty="true">Finish two of the formats to see what your pace would mean for all of DOTA-v1.0.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="overview" aria-labelledby="method-title">
+  <div class="shell">
+    <h2 class="paper-heading" id="method-title">Method</h2>
+    <p class="paper-lead"><b>Figure 2.</b> Overview of CAB-OOD. An HBox learner, a Point learner and a Unified RBox head share a backbone, and an EMA teacher supervises the student on HBox-labeled (H), point-labeled (P) and unlabeled (U) images. Signals that are not yet active at the selected training stage are faded.</p>
+    <div class="pipeline" data-pipeline>
+      <div class="pipeline__bar">
+        <button type="button" class="pill-btn pill-btn--play" data-play><span data-play-icon aria-hidden="true">▶</span><span data-play-label>Play</span></button>
+        <button class="pill-btn diagram-size" type="button" data-diagram-size aria-controls="cab-diagram" aria-pressed="false">Enlarge diagram</button>
+        <div class="phases" role="group" aria-label="Training stage">
+          <button type="button" class="pill-btn" data-phase="0" aria-pressed="false">Burn-in <small>0 – 12.8k</small></button>
+          <button type="button" class="pill-btn" data-phase="1" aria-pressed="false">Exchange starts <small>12.8k – 25.6k</small></button>
+          <button type="button" class="pill-btn" data-phase="2" aria-pressed="false">Full exchange <small>25.6k – 32k</small></button>
+          <button type="button" class="pill-btn" data-phase="3" aria-pressed="true">Bootstrapping loop <small>32k – 120k</small></button>
+        </div>
+      </div>
+
+      <div class="diagram-scroll" id="cab-diagram" tabindex="0" role="region" aria-label="CAB-OOD pipeline diagram">
+        <svg class="diagram" data-diagram viewBox="12 3 1256 705" role="group" aria-label="Overview of CAB-OOD. HBox-labeled, point-labeled and unlabeled images feed an EMA teacher and a student, each with an HBox head, a Point head and a Unified RBox head. Coloured lines carry the supervision signals between them; the three cards below show what each head is trained on.">
+          <g class="node" data-node="in-H"><rect x="17.4" y="68.6" width="215.5" height="150.7" rx="10.6" fill="#FBEADB" stroke="#D9771F" stroke-width="2.14"/><rect x="54.6" y="77" width="22" height="22" fill="#D9771F"/><text x="65.6" y="93.6" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">H</tspan></text><text x="85.4" y="94.6" font-size="19.59" fill="#D9771F"><tspan class="b">HBox-labeled</tspan></text><image href="assets/img/pipeline/in-h0.jpg" x="28.4" y="109.8" width="90.2" height="66" preserveAspectRatio="none"/><rect x="42" y="113.6" width="28.4" height="29.2" fill="none" stroke="#D9771F" stroke-width="1.67" stroke-linejoin="round"/><rect x="60.8" y="122.3" width="23.1" height="25.3" fill="none" stroke="#D9771F" stroke-width="1.67" stroke-linejoin="round"/><rect x="75.1" y="140.7" width="22.9" height="25.6" fill="none" stroke="#D9771F" stroke-width="1.67" stroke-linejoin="round"/><rect x="92.9" y="148.3" width="21.9" height="24.8" fill="none" stroke="#D9771F" stroke-width="1.67" stroke-linejoin="round"/><rect x="28.4" y="109.8" width="90.2" height="66" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="73.5" y="194.2" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">original</tspan></text><image href="assets/img/pipeline/in-h1.jpg" x="131.8" y="109.8" width="90.2" height="66" preserveAspectRatio="none"/><rect x="131.8" y="109.8" width="90.2" height="66" fill="none" stroke="#8C8B87" stroke-width="1.28"/><path d="M145 187.1A4.7 4.7 0 1 1 139.2 185.5" fill="none" stroke="#52514E" stroke-width="2.14"/><path d="M142.7 183.9L139.1 188.4L136.9 183.7z" fill="#52514E"/><text x="149.4" y="194.2" font-size="14.43" fill="#52514E"><tspan class="i">Aug. view</tspan></text></g>
+          <g class="node" data-node="in-P"><rect x="17.4" y="228.9" width="215.5" height="150.7" rx="10.6" fill="#E1F1E3" stroke="#4A9A5A" stroke-width="2.14"/><rect x="50.1" y="237.3" width="22" height="22" fill="#4A9A5A"/><text x="61.1" y="253.8" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">P</tspan></text><text x="80.9" y="254.9" font-size="19.59" fill="#4A9A5A"><tspan class="b">Point-labeled</tspan></text><image href="assets/img/pipeline/in-p0.jpg" x="28.4" y="270" width="90.2" height="66" preserveAspectRatio="none"/><ellipse cx="54.4" cy="304.7" rx="3.7" ry="3.7" fill="#4A9A5A" stroke="#FFFFFF" stroke-width="0.8"/><ellipse cx="100.5" cy="320.6" rx="3.7" ry="3.7" fill="#4A9A5A" stroke="#FFFFFF" stroke-width="0.8"/><ellipse cx="77.3" cy="313.5" rx="3.7" ry="3.7" fill="#4A9A5A" stroke="#FFFFFF" stroke-width="0.8"/><rect x="28.4" y="270" width="90.2" height="66" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="73.5" y="354.5" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">original</tspan></text><image href="assets/img/pipeline/in-p1.jpg" x="131.8" y="270" width="90.2" height="66" preserveAspectRatio="none"/><rect x="131.8" y="270" width="90.2" height="66" fill="none" stroke="#8C8B87" stroke-width="1.28"/><path d="M145 347.3A4.7 4.7 0 1 1 139.2 345.8" fill="none" stroke="#52514E" stroke-width="2.14"/><path d="M142.7 344.1L139.1 348.7L136.9 344z" fill="#52514E"/><text x="149.4" y="354.5" font-size="14.43" fill="#52514E"><tspan class="i">Aug. view</tspan></text></g>
+          <g class="node" data-node="in-U"><rect x="17.4" y="389.1" width="215.5" height="150.7" rx="10.6" fill="#EEEDEA" stroke="#8C8B87" stroke-width="2.14"/><rect x="68.1" y="397.5" width="22" height="22" fill="#8C8B87"/><text x="79.1" y="414.1" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">U</tspan></text><text x="98.9" y="415.1" font-size="19.59" fill="#52514E"><tspan class="b">Unlabeled</tspan></text><image href="assets/img/pipeline/in-u0.jpg" x="28.4" y="430.3" width="90.2" height="66" preserveAspectRatio="none"/><rect x="28.4" y="430.3" width="90.2" height="66" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="73.5" y="514.7" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">weak</tspan></text><image href="assets/img/pipeline/in-u1.jpg" x="131.8" y="430.3" width="90.2" height="66" preserveAspectRatio="none"/><rect x="131.8" y="430.3" width="90.2" height="66" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="176.9" y="514.7" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">strong</tspan></text></g>
+          <g class="scaffold"><rect x="264.9" y="226.9" width="997.4" height="143.8" rx="8.6" fill="#EFEEEA"/><path d="M326.5 375L326.5 216.9" fill="none" stroke="#52514E" stroke-width="2.14" stroke-dasharray="8.6 6.4"/><path d="M326.5 210.1L330.5 218.1L322.5 218.1z" fill="#52514E"/><text x="295.7" y="304.7" font-size="17.52" fill="#52514E" text-anchor="middle"><tspan class="b">EMA</tspan></text><text x="674.5" y="358.9" font-size="17.52" fill="#1A1A19" text-anchor="middle"><tspan class="b">Cross-Annotation Supervision</tspan></text><text x="1098.6" y="244.8" font-size="17.52" fill="#1A1A19" text-anchor="middle"><tspan class="b">Unified RBox Bootstrapping</tspan></text><rect x="264.9" y="67.2" width="997.4" height="142.8" rx="7.1" fill="#FAF9F6" stroke="#D9D7D2" stroke-width="1.71"/><text x="292.7" y="59.2" font-size="20.61" fill="#52514E"><tspan class="b">EMA Teacher</tspan><tspan font-size="16.49" class="i">    weak views</tspan></text><path d="M280.3 174.9L296.2 102.3L356.7 102.3L372.6 174.9z" fill="#ECEBE7" stroke="#52514E" stroke-width="1.71" stroke-dasharray="6.9 5.1" transform="rotate(90 326.5 138.6)"/><g transform="rotate(270 326.5 138.6)"><text x="326.5" y="134.5" font-size="17.52" fill="#1A1A19" text-anchor="middle"><tspan class="b">Backbone</tspan></text><text x="326.5" y="154.6" font-size="17.52" fill="#1A1A19" text-anchor="middle"><tspan class="b">+ FPN</tspan></text></g><path d="M362.7 138.6L375.9 138.6L375.9 84L1111.6 84L1111.6 90.4" fill="none" stroke="#52514E" stroke-width="2.57" stroke-linejoin="round"/><path d="M1111.6 97.2L1107.6 89.2L1115.6 89.2z" fill="#52514E"/><path d="M512.3 84L512.3 90.4" fill="none" stroke="#52514E" stroke-width="2.57"/><path d="M512.3 97.2L508.3 89.2L516.3 89.2z" fill="#52514E"/><path d="M836.7 84L836.7 90.4" fill="none" stroke="#52514E" stroke-width="2.57"/><path d="M836.7 97.2L832.7 89.2L840.7 89.2z" fill="#52514E"/></g>
+          <g class="node" data-node="t-hbox"><rect x="413.3" y="97.2" width="197.9" height="82.9" rx="12.4" fill="#FBEADB" stroke="#D9771F" stroke-width="2.14" stroke-dasharray="8.6 6.4"/><text x="512.3" y="145.9" font-size="21.64" fill="#1A1A19" text-anchor="middle"><tspan class="b">HBox head</tspan></text></g>
+          <g class="node" data-node="t-point"><rect x="737.7" y="97.2" width="197.9" height="82.9" rx="12.4" fill="#E1F1E3" stroke="#4A9A5A" stroke-width="2.14" stroke-dasharray="8.6 6.4"/><text x="836.7" y="145.9" font-size="21.64" fill="#1A1A19" text-anchor="middle"><tspan class="b">Point head</tspan></text></g>
+          <g class="node" data-node="t-unified"><rect x="1012.7" y="97.2" width="197.9" height="82.9" rx="12.4" fill="#E1E9F6" stroke="#4F7EC0" stroke-width="2.14" stroke-dasharray="8.6 6.4"/><text x="1111.6" y="145.9" font-size="21.64" fill="#1A1A19" text-anchor="middle"><tspan class="b">Unified RBox head</tspan></text></g>
+          <g class="scaffold"><rect x="264.9" y="404" width="997.4" height="134.5" rx="6.7" fill="#FAF9F6" stroke="#D9D7D2" stroke-width="1.71"/><text x="292.7" y="396" font-size="20.61" fill="#52514E"><tspan class="b">Student</tspan><tspan font-size="16.49" class="i">    all views</tspan></text><path d="M233 138.4L246.2 138.4L246.2 471.2" fill="none" stroke="#52514E" stroke-width="2.14" stroke-linejoin="round"/><path d="M233 302.8L246.2 302.8" fill="none" stroke="#52514E" stroke-width="2.14"/><path d="M233 471.2L246.2 471.2" fill="none" stroke="#52514E" stroke-width="2.14"/><path d="M246.2 138.6L283.4 138.6" fill="none" stroke="#52514E" stroke-width="2.57"/><path d="M290.2 138.6L282.2 142.6L282.2 134.6z" fill="#52514E"/><path d="M246.2 471.2L283.4 471.2" fill="none" stroke="#52514E" stroke-width="2.57"/><path d="M290.2 471.2L282.2 475.2L282.2 467.2z" fill="#52514E"/><path d="M280.3 507.5L296.2 434.9L356.7 434.9L372.6 507.5z" fill="#ECEBE7" stroke="#52514E" stroke-width="1.71" transform="rotate(90 326.5 471.2)"/><g transform="rotate(270 326.5 471.2)"><text x="326.5" y="467.1" font-size="17.52" fill="#1A1A19" text-anchor="middle"><tspan class="b">Backbone</tspan></text><text x="326.5" y="487.2" font-size="17.52" fill="#1A1A19" text-anchor="middle"><tspan class="b">+ FPN</tspan></text></g><path d="M362.7 471.2L375.9 471.2L375.9 525.9L1111.6 525.9L1111.6 519.5" fill="none" stroke="#52514E" stroke-width="2.57" stroke-linejoin="round"/><path d="M1111.6 512.7L1115.6 520.7L1107.6 520.7z" fill="#52514E"/><path d="M512.3 525.9L512.3 519.5" fill="none" stroke="#52514E" stroke-width="2.57"/><path d="M512.3 512.7L516.3 520.7L508.3 520.7z" fill="#52514E"/><path d="M836.7 525.9L836.7 519.5" fill="none" stroke="#52514E" stroke-width="2.57"/><path d="M836.7 512.7L840.7 520.7L832.7 520.7z" fill="#52514E"/></g>
+          <g class="node" data-node="s-hbox"><rect x="413.3" y="429.8" width="197.9" height="82.9" rx="12.4" fill="#FBEADB" stroke="#D9771F" stroke-width="2.14"/><text x="512.3" y="468.8" font-size="21.64" fill="#1A1A19" text-anchor="middle"><tspan class="b">HBox head</tspan></text></g>
+          <g class="part" data-item="LH" data-primary><rect class="hit" x="410.3" y="470.3" width="203.9" height="27.7"/><text x="512.3" y="489.4" font-size="15.45" fill="#D9771F" text-anchor="middle">GT HBox   <tspan class="m">ℒ</tspan><tspan dy="3.86" font-size="10.82" class="m">H</tspan></text></g>
+          <g class="node" data-node="s-point"><rect x="737.7" y="429.8" width="197.9" height="82.9" rx="12.4" fill="#E1F1E3" stroke="#4A9A5A" stroke-width="2.14"/><text x="836.7" y="468.8" font-size="21.64" fill="#1A1A19" text-anchor="middle"><tspan class="b">Point head</tspan></text></g>
+          <g class="part" data-item="LP" data-primary><rect class="hit" x="734.7" y="470.3" width="203.9" height="27.7"/><text x="836.7" y="489.4" font-size="15.45" fill="#4A9A5A" text-anchor="middle">GT points / HBox centers   <tspan class="m">ℒ</tspan><tspan dy="3.86" font-size="10.82" class="m">P</tspan></text></g>
+          <g class="node" data-node="s-unified"><rect x="1012.7" y="429.8" width="197.9" height="82.9" rx="12.4" fill="#E1E9F6" stroke="#4F7EC0" stroke-width="2.14"/><text x="1111.6" y="468.8" font-size="21.64" fill="#1A1A19" text-anchor="middle"><tspan class="b">Unified RBox head</tspan></text></g>
+          <g class="part" data-item="RBOX GO"><rect class="hit" x="1009.7" y="470.3" width="203.9" height="27.7"/><text x="1111.6" y="489.4" font-size="15.45" fill="#4F7EC0" text-anchor="middle">Targets   <tspan class="m">ℒ</tspan><tspan dy="3.86" font-size="10.82" class="m">RBox</tspan><tspan dy="-3.86" class="m"> + ℒ</tspan><tspan dy="3.86" font-size="10.82" class="m">GO</tspan></text></g>
+          <g class="part" data-item="CPF" data-primary><path class="hit" d="M462.8 180.1L462.8 429.8"/><rect class="hit" x="495" y="281.8" width="59.8" height="31.8"/><path class="hit" d="M886.2 180.1L886.2 429.8"/><rect class="hit" x="918.4" y="281.8" width="59.8" height="31.8"/><path class="wire" d="M462.8 180.1L462.8 423" fill="none" stroke="#8C8B87" stroke-width="2.14" stroke-dasharray="8.6 6.4"/><path d="M462.8 429.8L458.8 421.8L466.8 421.8z" fill="#8C8B87"/><rect x="433.4" y="283.7" width="58.9" height="28" rx="11.2" fill="#8A6BB0"/><text x="462.8" y="304.8" font-size="21.04" fill="#FFFFFF" text-anchor="middle"><tspan class="b">CPF</tspan></text><text x="498" y="304.9" font-size="21.35" fill="#52514E"><tspan class="m">ℒ</tspan><tspan dy="-8.54" font-size="14.94" class="m">CPF</tspan><tspan dx="-26.52" dy="13.88" font-size="14.94" class="i">U</tspan></text><path class="wire" d="M886.2 180.1L886.2 423" fill="none" stroke="#8C8B87" stroke-width="2.14" stroke-dasharray="8.6 6.4"/><path d="M886.2 429.8L882.2 421.8L890.2 421.8z" fill="#8C8B87"/><rect x="856.7" y="283.7" width="58.9" height="28" rx="11.2" fill="#8A6BB0"/><text x="886.2" y="304.8" font-size="21.04" fill="#FFFFFF" text-anchor="middle"><tspan class="b">CPF</tspan></text><text x="921.4" y="304.9" font-size="21.35" fill="#52514E"><tspan class="m">ℒ</tspan><tspan dy="-8.54" font-size="14.94" class="m">CPF</tspan><tspan dx="-26.52" dy="13.88" font-size="14.94" class="i">U</tspan></text><path class="flow" d="M462.8 180.1L462.8 423" stroke-width="1.6"/><path class="flow" d="M886.2 180.1L886.2 423" stroke-width="1.6"/></g>
+          <g class="part" data-item="H2P" data-primary><path class="hit" d="M561.8 180.1L561.8 262.5L836.7 262.5L836.7 429.8"/><rect class="hit" x="577" y="227.9" width="194.4" height="31.8"/><path class="wire" d="M561.8 180.1L561.8 262.5L836.7 262.5L836.7 420" fill="none" stroke="#D9771F" stroke-width="3.85" stroke-linejoin="round"/><path d="M836.7 429.8L830.9 418.2L842.5 418.2z" fill="#D9771F"/><text x="674.2" y="251.4" font-size="22.52" fill="#D9771F" text-anchor="middle"><tspan class="m">ℒ</tspan><tspan dy="5.63" font-size="15.76" class="m">H→P</tspan><tspan dy="-5.63" font-size="16.49">   GT HBox </tspan><tspan font-size="16.49" class="m"> + </tspan><tspan font-size="16.49" class="i">θ</tspan><tspan dx="-4.99" dy="-3.63" font-size="16.49">ˆ</tspan></text><path class="flow" d="M561.8 180.1L561.8 262.5L836.7 262.5L836.7 420" stroke-width="1.62"/></g>
+          <g class="part" data-item="P2H" data-primary><path class="hit" d="M787.2 180.1L787.2 332.9L512.3 332.9L512.3 429.8"/><rect class="hit" x="552.3" y="298.2" width="194.4" height="31.8"/><path class="wire" d="M787.2 180.1L787.2 332.9L512.3 332.9L512.3 420" fill="none" stroke="#4A9A5A" stroke-width="3.85" stroke-linejoin="round"/><path d="M512.3 429.8L506.5 418.2L518.1 418.2z" fill="#4A9A5A"/><text x="649.5" y="321.8" font-size="22.52" fill="#4A9A5A" text-anchor="middle"><tspan class="m">ℒ</tspan><tspan dy="5.63" font-size="15.76" class="m">P→H</tspan><tspan dy="-5.63" font-size="16.49">   GT cls only</tspan></text><path class="flow" d="M787.2 180.1L787.2 332.9L512.3 332.9L512.3 420" stroke-width="1.62"/></g>
+          <g class="part" data-item="R2P" data-primary><path class="hit" d="M1012.7 138.6L974.2 138.6L974.2 471.2L935.7 471.2"/><rect class="hit" x="975.3" y="282.8" width="50.2" height="31.8"/><path class="wire" d="M1012.7 138.6L974.2 138.6L974.2 471.2L945.5 471.2" fill="none" stroke="#4F7EC0" stroke-width="3.85" stroke-linejoin="round"/><path d="M935.7 471.2L947.2 465.4L947.2 477z" fill="#4F7EC0"/><text x="978.3" y="306.3" font-size="22.52" fill="#4F7EC0"><tspan class="m">ℒ</tspan><tspan dy="5.63" font-size="15.76" class="m">R→P</tspan></text><rect x="979.5" y="267" width="16.5" height="16.5" fill="#8C8B87"/><text x="987.8" y="280.3" font-size="14.96" fill="#FFFFFF" text-anchor="middle"><tspan class="b">U</tspan></text><path class="flow" d="M1012.7 138.6L974.2 138.6L974.2 471.2L945.5 471.2" stroke-width="1.62"/></g>
+          <g class="part" data-item="RBOX"><path class="hit" d="M561.8 97.2L561.8 56.4L1223.1 56.4L1223.1 297.9L1193.2 297.9"/><path class="hit" d="M886.2 97.2L886.2 44.6L1236.2 44.6L1236.2 315.7L1193.2 315.7"/><path class="wire" d="M561.8 97.2L561.8 56.4L1223.1 56.4L1223.1 297.9L1203 297.9" fill="none" stroke="#D9771F" stroke-width="3.85" stroke-linejoin="round"/><path d="M1193.2 297.9L1204.8 292.1L1204.8 303.7z" fill="#D9771F"/><path class="wire" d="M886.2 97.2L886.2 44.6L1236.2 44.6L1236.2 315.7L1203 315.7" fill="none" stroke="#4A9A5A" stroke-width="3.85" stroke-linejoin="round"/><path d="M1193.2 315.7L1204.8 310L1204.8 321.5z" fill="#4A9A5A"/><path class="flow" d="M561.8 97.2L561.8 56.4L1223.1 56.4L1223.1 297.9L1203 297.9" stroke-width="1.62"/><path class="flow" d="M886.2 97.2L886.2 44.6L1236.2 44.6L1236.2 315.7L1203 315.7" stroke-width="1.62"/></g>
+          <g class="part" data-item="GO" data-primary><path class="hit" d="M886.2 44.6L886.2 21.5L1070.9 21.5"/><path class="hit" d="M1070.9 21.5L1249.3 21.5L1249.3 484.1L1210.6 484.1"/><path class="wire" d="M886.2 44.6L886.2 21.5L1070.9 21.5" fill="none" stroke="#4A9A5A" stroke-width="3.85" stroke-linejoin="round"/><path class="wire" d="M1070.9 21.5L1249.3 21.5L1249.3 484.1L1220.4 484.1" fill="none" stroke="#3A8F8A" stroke-width="3.85" stroke-linejoin="round"/><path d="M1210.6 484.1L1222.2 478.4L1222.2 489.9z" fill="#3A8F8A"/><ellipse cx="886.2" cy="44.6" rx="4.8" ry="4.8" fill="#4A9A5A"/><rect x="1041.5" y="7.5" width="58.9" height="28" rx="11.2" fill="#3A8F8A"/><text x="1070.9" y="28.6" font-size="21.04" fill="#FFFFFF" text-anchor="middle"><tspan class="b">GO</tspan></text><rect x="1019.2" y="13.3" width="16.5" height="16.5" fill="#8C8B87"/><text x="1027.5" y="27.1" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">U</tspan></text><path class="flow" d="M886.2 44.6L886.2 21.5L1070.9 21.5" stroke-width="1.62"/><path class="flow" d="M1070.9 21.5L1249.3 21.5L1249.3 484.1L1220.4 484.1" stroke-width="1.62"/></g>
+          <g class="part" data-item="RBOX" data-primary><path class="hit" d="M1111.6 359.8L1111.6 429.8"/><rect class="hit" x="1027" y="257.7" width="169.2" height="30.4"/><rect class="hit" x="1056.5" y="286" width="135" height="26.4"/><rect class="hit" x="1056.5" y="308.4" width="135" height="26.4"/><rect class="hit" x="1056.5" y="330.7" width="135" height="26.4"/><rect x="1030" y="253.8" width="163.2" height="106" rx="10.6" fill="#FFFFFF" stroke="#4F7EC0" stroke-width="2.14"/><path class="wire" d="M1111.6 359.8L1111.6 420" fill="none" stroke="#52514E" stroke-width="3.85"/><path d="M1111.6 429.8L1105.8 418.2L1117.4 418.2z" fill="#52514E"/><text x="1111.6" y="278.1" font-size="15.47" fill="#4F7EC0" text-anchor="middle"><tspan class="b">Pseudo-RBox targets</tspan></text><rect x="1037.1" y="290.9" width="16.5" height="16.5" fill="#D9771F"/><text x="1045.3" y="304.2" font-size="14.96" fill="#FFFFFF" text-anchor="middle"><tspan class="b">H</tspan></text><text x="1059.5" y="304.4" font-size="15.45" fill="#52514E">GT HBox <tspan class="m"> + </tspan><tspan class="i">θ</tspan><tspan dx="-4.67" dy="-3.4">ˆ</tspan></text><rect x="1037.1" y="313.3" width="16.5" height="16.5" fill="#4A9A5A"/><text x="1045.3" y="326.6" font-size="14.96" fill="#FFFFFF" text-anchor="middle"><tspan class="b">P</tspan></text><text x="1059.5" y="326.8" font-size="15.45" fill="#52514E">GT point <tspan class="m"> + (</tspan><tspan class="i">ŵ</tspan><tspan class="m">,</tspan> <tspan class="i">ĥ</tspan><tspan class="m">,</tspan> <tspan class="i">θ</tspan><tspan dx="-4.67" dy="-3.4">ˆ</tspan><tspan dx="-0.5" dy="3.4" class="m">)</tspan></text><rect x="1037.1" y="335.7" width="16.5" height="16.5" fill="#8C8B87"/><text x="1045.3" y="349" font-size="14.96" fill="#FFFFFF" text-anchor="middle"><tspan class="b">U</tspan></text><text x="1059.5" y="349.1" font-size="15.45" fill="#52514E">H/P detections</text><path class="flow" d="M1111.6 359.8L1111.6 420" stroke-width="1.62"/></g>
+          <g class="node" data-node="card-hbox"><rect x="17.6" y="571.2" width="402.1" height="131.2" rx="6.6" fill="#FFFFFF" stroke="#D9D7D2" stroke-width="1.53"/><rect x="152.1" y="555.8" width="133.1" height="30.8" rx="9.2" fill="#FBEADB" stroke="#D9771F" stroke-width="1.91"/><text x="218.7" y="577.8" font-size="19.59" fill="#1A1A19" text-anchor="middle"><tspan class="b">HBox head</tspan></text></g>
+          <g class="part" data-item="LH"><rect class="hit" x="97.1" y="667" width="34.3" height="31.5"/><rect x="73.4" y="672.3" width="20.9" height="20.9" fill="#D9771F"/><text x="83.8" y="688.3" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">H</tspan></text><text x="100.1" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="5.34" font-size="14.94" class="m">H</tspan></text></g>
+          <g class="part" data-item="P2H"><rect class="hit" x="205.4" y="667" width="55.9" height="31.5"/><rect x="158.6" y="672.3" width="44" height="20.9" rx="6.3" fill="#E1F1E3" stroke="#4A9A5A" stroke-width="1.53" stroke-dasharray="6.1 4.6"/><text x="180.6" y="687.2" font-size="13.4" fill="#1A1A19" text-anchor="middle"><tspan class="b">Point</tspan></text><text x="208.4" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="5.34" font-size="14.94" class="m">P→H</tspan></text></g>
+          <g class="part" data-item="CPF"><rect class="hit" x="324.8" y="667" width="48.2" height="31.5"/><rect x="282.4" y="672.3" width="39.6" height="20.9" rx="8.4" fill="#8A6BB0"/><text x="302.2" y="687.6" font-size="14.44" fill="#FFFFFF" text-anchor="middle"><tspan class="b">CPF</tspan></text><text x="327.8" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="-8.54" font-size="14.94" class="m">CPF</tspan><tspan dx="-26.52" dy="13.88" font-size="14.94" class="i">U</tspan></text></g>
+          <g class="part" data-item="LH"><rect class="hit" x="69.5" y="590.1" width="62.7" height="19.7"/><image href="assets/img/pipeline/card-h.jpg" x="67.3" y="610.5" width="67.2" height="50.4" preserveAspectRatio="none"/><rect x="72.9" y="612.9" width="38" height="39" fill="none" stroke="#D9771F" stroke-width="1.67" stroke-linejoin="round"/><rect x="98.1" y="624.5" width="30.9" height="33.8" fill="none" stroke="#D9771F" stroke-width="1.67" stroke-linejoin="round"/><rect x="67.3" y="610.5" width="67.2" height="50.4" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="100.9" y="605.3" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">GT HBox</tspan></text></g>
+          <g class="part" data-item="P2H"><rect class="hit" x="176" y="590.1" width="64.9" height="19.7"/><image href="assets/img/pipeline/card-p.jpg" x="174.8" y="610.5" width="67.2" height="50.4" preserveAspectRatio="none"/><rect x="178.8" y="612.4" width="33.4" height="36.2" fill="#4A9A5A" fill-opacity="0.26" stroke="#4A9A5A" stroke-width="1.33" stroke-linejoin="round"/><rect x="205.4" y="622.6" width="32.7" height="35.9" fill="#4A9A5A" fill-opacity="0.26" stroke="#4A9A5A" stroke-width="1.33" stroke-linejoin="round"/><rect x="183.2" y="615.8" width="24.6" height="29.4" fill="none" stroke="#4A9A5A" stroke-width="1" stroke-dasharray="3 1" stroke-linejoin="round" transform="rotate(20.75 195.5 630.5)"/><rect x="209.9" y="625.9" width="23.8" height="29.3" fill="none" stroke="#4A9A5A" stroke-width="1" stroke-dasharray="3 1" stroke-linejoin="round" transform="rotate(21.12 221.8 640.6)"/><ellipse cx="195.5" cy="630.5" rx="3.3" ry="3.3" fill="#4A9A5A" stroke="#FFFFFF" stroke-width="0.8"/><ellipse cx="221.8" cy="640.6" rx="3.3" ry="3.3" fill="#4A9A5A" stroke="#FFFFFF" stroke-width="0.8"/><rect x="174.8" y="610.5" width="67.2" height="50.4" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="208.4" y="605.3" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">cls region</tspan></text></g>
+          <g class="part" data-item="CPF"><rect class="hit" x="293.7" y="590.1" width="65" height="19.7"/><image href="assets/img/pipeline/card-u.jpg" x="292.6" y="610.5" width="67.2" height="50.4" preserveAspectRatio="none"/><rect x="292.6" y="610.5" width="67.2" height="50.4" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="326.2" y="605.3" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">unlabeled</tspan></text></g>
+          <g class="node" data-node="card-point"><rect x="438.9" y="571.2" width="402.1" height="131.2" rx="6.6" fill="#FFFFFF" stroke="#D9D7D2" stroke-width="1.53"/><rect x="568.5" y="555.8" width="143" height="30.8" rx="9.2" fill="#E1F1E3" stroke="#4A9A5A" stroke-width="1.91"/><text x="640" y="577.8" font-size="19.59" fill="#1A1A19" text-anchor="middle"><tspan class="b">Point head</tspan></text></g>
+          <g class="part" data-item="LP"><rect class="hit" x="483.3" y="667" width="32.8" height="31.5"/><rect x="447.5" y="672.3" width="34.6" height="20.9" fill="#4A9A5A"/><text x="464.8" y="688.3" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">H/P</tspan></text><text x="486.3" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="5.34" font-size="14.94" class="m">P</tspan></text></g>
+          <g class="part" data-item="H2P"><rect class="hit" x="568.5" y="667" width="55.9" height="31.5"/><rect x="523.3" y="672.3" width="44" height="20.9" rx="6.3" fill="#FBEADB" stroke="#D9771F" stroke-width="1.53" stroke-dasharray="6.1 4.6"/><text x="545.3" y="687.2" font-size="13.4" fill="#1A1A19" text-anchor="middle"><tspan class="b">HBox</tspan></text><text x="571.5" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="5.34" font-size="14.94" class="m">H→P</tspan></text></g>
+          <g class="part" data-item="R2P"><rect class="hit" x="684.9" y="667" width="55.9" height="31.5"/><rect x="630.9" y="672.3" width="52.8" height="20.9" rx="6.3" fill="#E1E9F6" stroke="#4F7EC0" stroke-width="1.53" stroke-dasharray="6.1 4.6"/><text x="657.3" y="687.2" font-size="13.4" fill="#1A1A19" text-anchor="middle"><tspan class="b">Unified</tspan></text><text x="687.9" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="5.34" font-size="14.94" class="m">R→P</tspan></text></g>
+          <g class="part" data-item="CPF"><rect class="hit" x="788.1" y="667" width="48.2" height="31.5"/><rect x="747.3" y="672.3" width="39.6" height="20.9" rx="8.4" fill="#8A6BB0"/><text x="767.1" y="687.6" font-size="14.44" fill="#FFFFFF" text-anchor="middle"><tspan class="b">CPF</tspan></text><text x="791.1" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="-8.54" font-size="14.94" class="m">CPF</tspan><tspan dx="-26.52" dy="13.88" font-size="14.94" class="i">U</tspan></text></g>
+          <g class="part" data-item="LP"><rect class="hit" x="447.7" y="590.1" width="65.2" height="19.7"/><image href="assets/img/pipeline/card-p.jpg" x="446.7" y="610.5" width="67.2" height="50.4" preserveAspectRatio="none"/><ellipse cx="467.3" cy="630.5" rx="3.3" ry="3.3" fill="#4A9A5A" stroke="#FFFFFF" stroke-width="0.8"/><ellipse cx="493.7" cy="640.6" rx="3.3" ry="3.3" fill="#4A9A5A" stroke="#FFFFFF" stroke-width="0.8"/><rect x="446.7" y="610.5" width="67.2" height="50.4" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="480.3" y="605.3" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">GT points</tspan></text></g>
+          <g class="part" data-item="H2P"><rect class="hit" x="523.9" y="590.1" width="96.9" height="19.7"/><image href="assets/img/pipeline/card-h.jpg" x="538.8" y="610.5" width="67.2" height="50.4" preserveAspectRatio="none"/><rect x="544.5" y="612.9" width="38" height="39" fill="none" stroke="#D9771F" stroke-width="1" stroke-dasharray="3 1" stroke-linejoin="round"/><rect x="569.7" y="624.5" width="30.9" height="33.8" fill="none" stroke="#D9771F" stroke-width="1" stroke-dasharray="3 1" stroke-linejoin="round"/><rect x="550.6" y="617.6" width="25.8" height="29.7" fill="none" stroke="#D9771F" stroke-width="2" stroke-linejoin="round" transform="rotate(34.12 563.5 632.4)"/><rect x="575.5" y="627.4" width="19.1" height="27.9" fill="none" stroke="#D9771F" stroke-width="2" stroke-linejoin="round" transform="rotate(31.51 585.1 641.4)"/><rect x="538.8" y="610.5" width="67.2" height="50.4" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="572.4" y="605.3" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">anchored RBox</tspan></text></g>
+          <g class="part" data-item="R2P"><rect class="hit" x="627.6" y="590.1" width="113.5" height="19.7"/><image href="assets/img/pipeline/card-u.jpg" x="650.8" y="610.5" width="67.2" height="50.4" preserveAspectRatio="none"/><rect x="669.7" y="621.1" width="25.3" height="23.3" fill="none" stroke="#4F7EC0" stroke-width="1.67" stroke-linejoin="round" transform="rotate(295.06 682.3 632.8)"/><rect x="656.6" y="619" width="9.5" height="12.7" fill="none" stroke="#4F7EC0" stroke-width="1.67" stroke-linejoin="round" transform="rotate(301.19 661.3 625.4)"/><rect x="694.9" y="634.7" width="17.9" height="16.8" fill="none" stroke="#4F7EC0" stroke-width="1.67" stroke-linejoin="round" transform="rotate(290.78 703.9 643.1)"/><rect x="650.8" y="610.5" width="67.2" height="50.4" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="684.4" y="605.3" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">Unified detections</tspan></text></g>
+          <g class="part" data-item="CPF"><rect class="hit" x="757.8" y="590.1" width="65" height="19.7"/><image href="assets/img/pipeline/card-u.jpg" x="756.7" y="610.5" width="67.2" height="50.4" preserveAspectRatio="none"/><rect x="756.7" y="610.5" width="67.2" height="50.4" fill="none" stroke="#8C8B87" stroke-width="1.28"/><text x="790.3" y="605.3" font-size="14.43" fill="#52514E" text-anchor="middle"><tspan class="i">unlabeled</tspan></text></g>
+          <g class="node" data-node="card-unified"><rect x="860.3" y="571.2" width="402.1" height="131.2" rx="6.6" fill="#FFFFFF" stroke="#D9D7D2" stroke-width="1.53"/><rect x="970.1" y="555.8" width="182.5" height="30.8" rx="9.2" fill="#E1E9F6" stroke="#4F7EC0" stroke-width="1.91"/><text x="1061.3" y="577.8" font-size="19.59" fill="#1A1A19" text-anchor="middle"><tspan class="b">Unified RBox head</tspan></text></g>
+          <g class="part" data-item="RBOX"><rect class="hit" x="1045.6" y="592.9" width="176.9" height="28.2"/><rect class="hit" x="1045.6" y="614.8" width="176.9" height="28.2"/><rect class="hit" x="1045.6" y="636.7" width="176.9" height="28.2"/><rect class="hit" x="1015.1" y="667" width="65.5" height="31.5"/><image href="assets/img/pipeline/card-u.jpg" x="908.9" y="599.7" width="77.7" height="58.3" preserveAspectRatio="none"/><rect x="915" y="609.7" width="12" height="15" fill="none" stroke="#D9771F" stroke-width="2" stroke-linejoin="round" transform="rotate(295.08 920.9 617.2)"/><rect x="931.6" y="611" width="27.5" height="28.8" fill="none" stroke="#D9771F" stroke-width="2" stroke-linejoin="round" transform="rotate(20.49 945.4 625.4)"/><rect x="960.1" y="627.2" width="20.5" height="20.8" fill="none" stroke="#D9771F" stroke-width="2" stroke-linejoin="round" transform="rotate(21 970.4 637.6)"/><rect x="915.8" y="609.7" width="11.1" height="14.6" fill="none" stroke="#4A9A5A" stroke-width="1.67" stroke-dasharray="5 1.7" stroke-linejoin="round" transform="rotate(297.66 921.3 617.1)"/><rect x="932" y="611" width="27.1" height="28.7" fill="none" stroke="#4A9A5A" stroke-width="1.67" stroke-dasharray="5 1.7" stroke-linejoin="round" transform="rotate(23.48 945.5 625.4)"/><rect x="961.1" y="627.9" width="18.1" height="19" fill="none" stroke="#4A9A5A" stroke-width="1.67" stroke-dasharray="5 1.7" stroke-linejoin="round" transform="rotate(21.37 970.2 637.4)"/><rect x="908.9" y="599.7" width="77.7" height="58.3" fill="none" stroke="#8C8B87" stroke-width="1.28"/><rect x="1026.5" y="598.7" width="16.5" height="16.5" fill="#D9771F"/><text x="1034.8" y="612.5" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">H</tspan></text><text x="1048.6" y="612.9" font-size="17.52" fill="#1A1A19"><tspan class="i">r</tspan><tspan dy="-7.01" font-size="12.26" class="i">H</tspan><tspan dy="7.01" class="m"> = (</tspan><tspan class="i">x</tspan><tspan class="m">,</tspan> <tspan class="i">y</tspan><tspan class="m">,</tspan> <tspan class="i">w</tspan><tspan class="m">,</tspan> <tspan class="i">h</tspan><tspan class="m">,</tspan> <tspan fill="#D9771F" class="i">θ</tspan><tspan dx="-5.3" dy="-3.85" fill="#D9771F">ˆ</tspan><tspan dx="-0.57" dy="3.85" class="m">)</tspan></text><rect x="1026.5" y="620.6" width="16.5" height="16.5" fill="#4A9A5A"/><text x="1034.8" y="634.4" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">P</tspan></text><text x="1048.6" y="634.8" font-size="17.52" fill="#1A1A19"><tspan class="i">r</tspan><tspan dy="-7.01" font-size="12.26" class="i">P</tspan><tspan dy="7.01" class="m"> = (</tspan><tspan class="i">x</tspan><tspan class="m">,</tspan> <tspan class="i">y</tspan><tspan class="m">,</tspan> <tspan fill="#4A9A5A" class="i">ŵ</tspan><tspan class="m">,</tspan> <tspan fill="#4A9A5A" class="i">ĥ</tspan><tspan class="m">,</tspan> <tspan fill="#4A9A5A" class="i">θ</tspan><tspan dx="-5.3" dy="-3.85" fill="#4A9A5A">ˆ</tspan><tspan dx="-0.57" dy="3.85" class="m">)</tspan></text><rect x="1026.5" y="642.5" width="16.5" height="16.5" fill="#8C8B87"/><text x="1034.8" y="656.3" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">U</tspan></text><text x="1048.6" y="656.3" font-size="16.49" fill="#52514E">Separate H / P detections</text><rect x="937" y="672.3" width="20.9" height="20.9" fill="#D9771F"/><text x="947.5" y="688.3" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">H</tspan></text><text x="1018.1" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="5.34" font-size="14.94" class="m">RBox</tspan></text><rect x="964.2" y="672.3" width="20.9" height="20.9" fill="#4A9A5A"/><text x="974.7" y="688.3" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">P</tspan></text><rect x="991.4" y="672.3" width="20.9" height="20.9" fill="#8C8B87"/><text x="1001.9" y="688.3" font-size="16.49" fill="#FFFFFF" text-anchor="middle"><tspan class="b">U</tspan></text></g>
+          <g class="part" data-item="GO"><rect class="hit" x="1142.3" y="667" width="46.3" height="31.5"/><rect x="1100" y="672.3" width="39.6" height="20.9" rx="8.4" fill="#3A8F8A"/><text x="1119.8" y="687.6" font-size="14.44" fill="#FFFFFF" text-anchor="middle"><tspan class="b">GO</tspan></text><text x="1145.3" y="689.9" font-size="21.35" fill="#1A1A19"><tspan class="m">ℒ</tspan><tspan dy="5.34" font-size="14.94" class="m">GO</tspan></text></g>
+        </svg>
+      </div>
+      <p class="scroll-hint">Scroll sideways to explore the diagram.</p>
+
+      <p class="diagram-hint" data-diagram-hint>Press Play to watch the supervision switch on over training, or click a line or a loss label to follow that signal.</p>
+      <div class="info" data-info aria-live="polite" hidden>
+        <div class="info__main">
+          <p class="info__kicker" data-info-kicker>Bootstrapping loop · 32k – 120k</p>
+          <h3 data-info-title>The Unified head feeds the Point learner</h3>
+          <p data-info-text>The Unified teacher's detections supervise the Point learner on unlabeled images. Its refreshed predictions re-assign the HBox classification targets, closing the loop.</p>
+          <button type="button" class="pill-btn info__clear" data-clear hidden>Show all signals</button>
+        </div>
+        <dl class="info__facts" data-info-facts hidden>
+          <div><dt>From</dt><dd data-fact="from"></dd></div>
+          <div><dt>To</dt><dd data-fact="to"></dd></div>
+          <div><dt>Images</dt><dd data-fact="images"></dd></div>
+          <div><dt>Active</dt><dd data-fact="when"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="shell">
+    <h2>Quantitative Results</h2>
+
+    <div class="stack">
+      <figure class="figure figure--mid">
+        <a class="zoom" data-zoom href="./assets/fig/allocation.png"><img src="./assets/fig/allocation.png" width="3000" height="875" alt="AP50 for HBox to point allocations at 10%, 20% and 30% labeled images on the DOTA-v1.0 validation set" loading="lazy"></a>
+        <figcaption>
+          <b>Figure 3.</b> AP<sub>50</sub> for HBox–point allocations on the DOTA-v1.0 validation set. Rows give the labeled
+          fraction and columns the HBox:point ratio; small numbers are the difference from HBox-only PWOOD at the
+          same coverage.
+        </figcaption>
+      </figure>
+
+      <figure class="figure figure--mid">
+        <a class="zoom" data-zoom href="./assets/fig/curves_mixed.png"><img src="./assets/fig/curves_mixed.png" width="2989" height="1825" alt="AP50 over training for CAB-OOD and mixed-label PWOOD on DOTA-v1.5, DOTA-v1.0, DOTA-v2.0 and DIOR-R" loading="lazy"></a>
+        <figcaption>
+          <b>Figure 5.</b> Learning curves with 30% labeled images for CAB-OOD and mixed-label PWOOD. With disjoint HBox
+          and point subsets, CAB-OOD is 6.32 to 12.61 AP<sub>50</sub> higher across the four datasets.
+        </figcaption>
+      </figure>
+
+      <details class="more">
+        <summary>Additional results</summary>
+        <div class="stack">
+          <figure class="figure figure--mid paper-table">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="AP50 on DOTA validation sets and DIOR-R test set" style="--table-scale:0.89">
+              <a class="zoom" data-zoom href="./assets/fig/table_val.png"><img src="./assets/fig/table_val.png" width="2996" height="1482" alt="AP50 on DOTA validation sets and the DIOR-R test set at 20% and 30% labeled-image coverage" loading="lazy"></a>
+            </div>
+            <figcaption>
+              <b>Table 2.</b> AP<sub>50</sub> on the DOTA validation sets and the DIOR-R test set. S<sub>R</sub>, S<sub>H</sub> and
+              S<sub>P</sub> denote RBox, HBox and point supervision; S<sub>S</sub> and S<sub>PW</sub> semi-supervised and partial weak
+              supervision. CAB-OOD (HBox + Point) splits the labeled images equally between the two formats.
+            </figcaption>
+          </figure>
+
+          <figure class="figure figure--mid paper-table">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Per-class AP50 on the DOTA-v1.0 test set">
+              <a class="zoom" data-zoom href="./assets/fig/table_test.png"><img src="./assets/fig/table_test.png" width="2984" height="1285" alt="Per-class AP50 on the DOTA-v1.0 test set" loading="lazy"></a>
+            </div>
+            <figcaption>
+              <b>Table 3.</b> Per-class AP<sub>50</sub> on the DOTA-v1.0 test set. ‡: trained on the train set only. *: training
+              images labeled, validation images unlabeled.
+            </figcaption>
+          </figure>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="qualitative">
+  <div class="shell">
+    <h2>Qualitative Results</h2>
+    <div class="stack">
+      <figure class="figure">
+        <a class="zoom" data-zoom href="./assets/fig/qualitative.jpg"><img src="./assets/fig/qualitative.jpg" width="2508" height="1260" alt="Detections of H2RBox-v2, ABBSPO, PWOOD and CAB-OOD on a DIOR-R scene and a DOTA-v1.0 scene" loading="lazy"></a>
+        <figcaption>
+          <b>Figure 4.</b> H2RBox-v2 and ABBSPO (HBoxes on all images), PWOOD (30% HBox) and CAB-OOD (15% HBox + 15% point)
+          on DIOR-R (top) and DOTA-v1.0 (bottom).
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cite">
+  <div class="shell">
+    <h2>BibTeX</h2>
+    <div class="cite">
+      <pre><code data-bibtex>@article{jang2026cabood,
+  title   = {Cross-Annotation Bootstrapping for Weakly Supervised Oriented Object Detection},
+  author  = {Jang, Junyong and Kim, Jeonggeun and Kim, Hyun-Ho and Bae, Sung-Ho and Lee, Jaehyup},
+  journal = {arXiv preprint arXiv:2612.05327},
+  year    = {2026}
+}</code></pre>
+      <button type="button" class="btn btn--ghost" data-copy>Copy</button>
+      <p class="cite__status" data-copy-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="lightbox" aria-labelledby="lightbox-title">
+  <header>
+    <h2 id="lightbox-title">Figure</h2>
+    <div class="lightbox__actions">
+      <button type="button" class="btn" data-lightbox-close autofocus>Close</button>
+    </div>
+  </header>
+  <div class="lightbox__view"><img alt=""></div>
+</dialog>
+
+</body>
+</html>
