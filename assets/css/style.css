@@ -60,7 +60,7 @@ button { font: inherit; color: inherit; }
   text-wrap: balance;
   background: var(--grad); -webkit-background-clip: text; background-clip: text;
 }
-.title .hl { -webkit-text-fill-color: transparent; color: transparent; font-weight: 800; }
+.title .hl { -webkit-text-fill-color: transparent; color: transparent; }
 .venue { margin-top: 14px; color: var(--ink-2); font-size: 1.1rem; font-weight: 600; }
 .authors { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: 1.06rem; font-weight: 600; }
 .authors sup, .affils sup { font-size: 0.7em; font-weight: 500; color: var(--muted); margin-left: 1px; }

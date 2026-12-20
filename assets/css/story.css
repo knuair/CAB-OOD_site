@@ -1,47 +1,23 @@
-/* Reserve the illustration's space throughout playback. */
 .story {
-  position: relative;
   width: 100%;
-  max-width: 950px;
-  margin: 0 auto 10px;
+  max-width: 820px;
+  margin: 0 auto;
 }
 .story figure { margin: 0; }
 .story-art { display: block; width: 100%; height: auto; }
-.story-toggle {
-  position: absolute;
-  right: 1%;
-  bottom: 5%;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  color: var(--accent);
-  background: var(--tint);
-  cursor: pointer;
-}
-.story-toggle[hidden] { display: none; }
-.story-toggle:hover { color: #fff; background: var(--accent); }
-.story-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hero .paper-title {
-  font: 700 clamp(25px, 3.5vw, 39px)/1.14 Arial, sans-serif;
+  margin: 0 auto 14px;
+  max-width: 960px;
+  font: 700 clamp(24px, 3.36vw, 34px)/1.2 Arial, sans-serif;
   color: #152439;
-  letter-spacing: -.038em;
+  letter-spacing: -.03em;
   text-wrap: balance;
-  margin: 0 auto 18px;
-  max-width: 965px;
 }
-.paper-title .subtitle-line {
-  display: block;
-  font-weight: 500;
-  color: #495e75;
-  font-size: .735em;
-  line-height: 1.28;
-  letter-spacing: -.02em;
-  margin: 6px auto 0;
+
+@media (min-width: 769px) {
+  .paper-title .title-line { display: block; }
 }
+
 .section .paper-heading {
   margin: 0 auto 1.25rem;
   color: #2d2c30;
@@ -76,21 +52,26 @@
 .paper-lead { font-size: 1.05rem; margin-bottom: 1.55rem; }
 .paper-lead strong { color: var(--accent); }
 @media (max-width: 768px) {
-  .story { margin-bottom: 21px; }
-  .story-toggle { right: -4px; bottom: -14px; width: 34px; height: 34px; }
+  .hero .paper-title { font-size: clamp(19px, 5.55vw, 26px); }
   .story-art { width: calc(100% + 28px); margin-left: -14px; }
-  .hero .paper-title { font-size: clamp(23px, 6vw, 31px); max-width: 18em; }
-  .paper-title .subtitle-line { max-width: 21em; }
   .section .paper-heading { font-size: 1.5rem; }
   .section .paper-abstract p { text-align: left; hyphens: manual; font-size: .95rem; }
   .paper-lead { font-size: .96rem; }
 }
 
-:root { --accent: #215dae; --tint: #eef4fb; }
+:root { --accent: #215dae; }
 .hero { padding: 16px 0 40px; }
 .hero__inner { display: block; }
-.hero .paper-title { background: none; }
-.venue { color: var(--accent); font-size: 20px; font-weight: 700; margin-top: 0; }
+.venue {
+  margin-top: 14px;
+  color: #555;
+  font-family: Inter, Arial, sans-serif;
+  font-size: clamp(22px, 2.4vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.venue span { color: var(--accent); margin-right: .2em; }
+.hero .actions { margin-top: 12px; }
 .authors { margin-top: 12px; font-size: 18px; font-weight: 550; gap: 4px 16px; }
 .hero .affils { max-width: 940px; margin-inline: auto; }
 .hero .actions .btn { line-height: 1.4; }
@@ -154,4 +135,8 @@
   .exercise .annot__reset { margin-left: 0; }
   #overview .phases { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; }
   .phases .pill-btn { flex-direction: column; align-items: center; gap: 0; padding: 5px; border-radius: 10px; font-size: 12px; }
+}
+
+@media (forced-colors: active) {
+  .paper-title .hl { color: CanvasText; -webkit-text-fill-color: currentColor; }
 }
