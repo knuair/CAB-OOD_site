@@ -1,0 +1,131 @@
+.research-nav {
+  position: absolute;
+  z-index: 5;
+  top: .5rem;
+  left: 1rem;
+  color: #233b55;
+  font: 600 .9375rem/1.3 Arial, sans-serif;
+}
+.research-nav summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  gap: .55rem;
+  padding: 0 .75rem;
+  border-radius: .55rem;
+  list-style: none;
+  cursor: pointer;
+}
+.research-nav summary::-webkit-details-marker { display: none; }
+.research-nav summary:hover,
+.research-nav details[open] summary { background: #f3f6fa; }
+.research-nav details[open] .research-chevron { transform: rotate(180deg); }
+.research-nav ul {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + .25rem);
+  left: 0;
+  width: min(15.5rem, 100vw - 2rem);
+  max-height: calc(100dvh - 4.5rem);
+  overflow: auto;
+  margin: 0;
+  padding: .375rem;
+  list-style: none;
+  background: white;
+  border: 1px solid #e0e6ee;
+  border-radius: .875rem;
+  box-shadow: 0 8px 24px #12294115, 0 2px 6px #12294108;
+}
+.research-nav a {
+  --row: white;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  column-gap: .375rem;
+  min-height: 2.75rem;
+  padding-right: .75rem;
+  border-radius: .55rem;
+  background: var(--row);
+  color: #152439;
+  text-decoration: none;
+}
+.research-nav small {
+  color: #58687a;
+  white-space: nowrap;
+  font: 400 .8125rem/1.35 Arial, sans-serif;
+}
+.research-nav a:is(:hover, :focus-visible, :active) { --row: #f4f7fa; }
+.research-nav a[aria-current="page"] {
+  --row: #edf4fe;
+  color: #205a9e;
+}
+
+/* Each row carries one segment of the line, ending at the outer dots. */
+.research-nav a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(1.25rem - 1px);
+  width: 2px;
+  background: #ccd9e6;
+}
+.research-nav li:first-child a::after { top: 50%; }
+.research-nav li:last-child a::after { bottom: 50%; }
+.research-nav a::before,
+.research-nav a svg {
+  grid-area: 1 / 1;
+  z-index: 1;
+  justify-self: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--row);
+}
+.research-nav a::before {
+  content: "";
+  width: .625rem;
+  height: .625rem;
+  border: 2px solid #91a6bd;
+}
+.research-nav a[aria-current="page"]::before {
+  border-color: currentColor;
+  background: currentColor;
+}
+.research-nav a svg {
+  z-index: 2;
+  width: 2rem;
+  height: 2rem;
+  padding: .1875rem;
+  transform: scale(0);
+  transition: transform .18s ease-out;
+}
+.research-nav a:is(:hover, :focus-visible, :active) svg { transform: scale(1); }
+.research-nav :is(summary, a):focus-visible {
+  outline: 2px solid #2463a5;
+  outline-offset: -2px;
+}
+@media (hover: none) {
+  .research-nav a[aria-current="page"] svg { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-nav a svg { transition: none; }
+}
+
+/* Give the menu its own space on screens narrower than the illustration and links. */
+@media (max-width: 76rem) {
+  .research-nav {
+    position: relative;
+    inset: auto;
+    width: fit-content;
+    margin: .25rem auto -.75rem .625rem;
+  }
+  .research-nav ul {
+    position: static;
+    margin-top: .25rem;
+  }
+}
+@media print {
+  .research-nav { display: none; }
+}
