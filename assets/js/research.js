@@ -3,7 +3,7 @@
   const trigger = menu.querySelector('summary');
 
   document.addEventListener('click', event => {
-    if (menu.open && (event.target.closest('a') || !event.target.closest('.research-nav summary, .research-nav ul'))) {
+    if (menu.open && (event.target.closest('a') || !menu.contains(event.target))) {
       menu.open = false;
     }
   });
